@@ -19,9 +19,9 @@ export const siteConfig = {
 // Order here = render order. Set enabled: false to hide a tab entirely.
 export const sections = [
   { id: 'about',    label: 'About',      enabled: true },
+  { id: 'work',     label: 'Work',       enabled: true },
   { id: 'projects', label: 'Projects',   enabled: true },
   { id: 'homelab',  label: 'Homelab',    enabled: true },
-  { id: 'ai',       label: 'AI Toolkit', enabled: true },
   { id: 'reads',    label: 'Reads',      enabled: false },
   { id: 'contact',  label: 'Contact',    enabled: true },
 ] as const;
@@ -33,35 +33,25 @@ export const enabledSections = sections.filter(
 );
 
 // ── Section editorial copy ────────────────────────────────────────────────────
-// kicker  = small label above the title
-// title   = headline (supports HTML e.g. <br /> for line breaks)
+// kicker  = section label shown at the top of each tab
 export const sectionCopy = {
   about: {
     kicker: 'About',
-    title: "Building quiet systems<br />that don't page you at 3am.",
-    experience: 'Experience',
     toolkit: 'Toolkit',
+  },
+  work: {
+    kicker: 'Work',
+    experience: 'Experience',
   },
   projects: {
     kicker: 'Projects',
-    title: 'Selected work.',
   },
   homelab: {
     kicker: 'Homelab',
-    title: 'Eighteen services, three boxes.',
     servicesLabel: 'Services',   // rendered as "Services · N"
-  },
-  ai: {
-    kicker: 'AI Toolkit',
-    title: 'How I build with models.',
-    toolsLabel: 'Tools & integrations',
-    toolsHeader: 'Name · Role · Type',
-    modelsLabel: 'Models in rotation',
-    modelsHeader: 'Cloud + local',
   },
   reads: {
     kicker: 'Reads',
-    title: 'Notes & essays.',
     writingLabel: 'My Writing',   // rendered as "My Writing · N"
     writingEmpty: 'Nothing here yet.',
     bookmarksLabel: 'Bookmarks',  // rendered as "Bookmarks · N"
@@ -69,7 +59,6 @@ export const sectionCopy = {
   },
   contact: {
     kicker: 'Contact',
-    title: 'Say hello.',
     directLabel: 'Direct',
     currentlyIn: 'Currently in',
     replyNote: 'Typical reply within 24h.',

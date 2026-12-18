@@ -159,26 +159,14 @@ function IntroCardBody({
   );
 }
 
-function SectionHead({ num, kicker, title }: { num: string; kicker: string; title: string }) {
+function SectionHead({ num, kicker }: { num: string; kicker: string }) {
   return (
     <header style={{ marginBottom: 24 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
         <PaperLabel>{kicker}</PaperLabel>
         <PaperLabel>{num}</PaperLabel>
       </div>
-      <h1
-        style={{
-          fontFamily: F.display,
-          fontSize: 36,
-          lineHeight: 1.05,
-          margin: '10px 0 0',
-          letterSpacing: '-0.02em',
-          fontWeight: 500,
-          color: T.ink,
-        }}
-        dangerouslySetInnerHTML={{ __html: title }}
-      />
-      <div style={{ height: 1, background: T.hairStrong, marginTop: 16 }} />
+      <div style={{ height: 1, background: T.hairStrong, marginTop: 10 }} />
     </header>
   );
 }
@@ -217,8 +205,24 @@ function PaperInput({
 
 // ── Section panels ────────────────────────────────────────────────────────────
 
-function PaperAbout({ num, isMobile }: { num: string; isMobile: boolean }) {
+function PaperAbout({ num }: { num: string }) {
+  return (
+    <>
+      <SectionHead num={num} kicker={C.about.kicker} />
+      <p style={{ fontFamily: F.display, fontSize: 22, fontWeight: 500, letterSpacing: '-0.01em', color: T.ink, margin: 0 }}>
+        Hi, I'm Yash
+      </p>
+      {/* <PaperLabel style={{ marginBottom: 10 }}>{C.about.toolkit}</PaperLabel>
+      <div>
+        {personalInfo.toolkit.map(t => <PaperChip key={t}>{t}</PaperChip>)}
+      </div> */}
+    </>
+  );
+}
+
+function PaperWork({ num }: { num: string }) {
   const [loading, setLoading] = useState(false);
+  const [showCerts, setShowCerts] = useState(false);
 
   async function handleResume() {
     setLoading(true);
@@ -229,81 +233,87 @@ function PaperAbout({ num, isMobile }: { num: string; isMobile: boolean }) {
 
   return (
     <>
-      <SectionHead num={num} kicker={C.about.kicker} title={C.about.title} />
-      <p style={{ fontSize: 15, lineHeight: 1.65, maxWidth: 520, color: T.sub }}>
-        {personalInfo.aboutMe}
-      </p>
-      <div style={{
-        marginTop: 32,
-        display: 'grid',
-        gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
-        gap: isMobile ? 24 : 32,
-      }}>
-        {/* Experience */}
-        <div>
-          <PaperLabel style={{ marginBottom: 10 }}>{C.about.experience}</PaperLabel>
-          {personalInfo.experience.map((e, i) => (
-            <div key={i} style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'baseline',
-              padding: '10px 0',
-              borderTop: `1px solid ${T.hair}`,
-            }}>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 500, color: T.ink }}>{e.company}</div>
-                <div style={{ fontSize: 12, color: T.sub }}>{e.role}</div>
-              </div>
-              <div style={{ fontFamily: F.mono, fontSize: 11, color: T.sub, whiteSpace: 'nowrap' }}>
-                {e.period}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Toolkit + Resume */}
-        <div>
-          {/* <PaperLabel style={{ marginBottom: 10 }}>{C.about.toolkit}</PaperLabel>
-          <div>
-            {personalInfo.toolkit.map(t => <PaperChip key={t}>{t}</PaperChip>)}
-          </div> */}
-          <div style={{
-            marginTop: 22,
-            padding: '14px 16px',
-            border: `1px solid ${T.hair}`,
-            borderRadius: 3,
+      <SectionHead num={num} kicker={C.work.kicker} />
+      <PaperLabel style={{ marginBottom: 10 }}>{C.work.experience}</PaperLabel>
+      <div>
+        {personalInfo.experience.map((e, i) => (
+          <div key={i} style={{
             display: 'flex',
-            alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 10,
+            alignItems: 'baseline',
+            padding: '10px 0',
+            borderTop: `1px solid ${T.hair}`,
           }}>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 500, color: T.ink, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <FileText size={13} /> {siteConfig.resume.displayName}
-              </div>
-              <div style={{ fontSize: 11, color: T.sub, marginTop: 2 }}>{siteConfig.resume.updatedLabel}</div>
+              <div style={{ fontSize: 14, fontWeight: 500, color: T.ink }}>{e.company}</div>
+              <div style={{ fontSize: 12, color: T.sub }}>{e.role}</div>
             </div>
-            <button
-              onClick={handleResume}
-              style={{
-                background: T.ink,
-                color: T.card,
-                border: 'none',
-                cursor: 'pointer',
-                fontFamily: F.mono,
-                fontSize: 11,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                padding: '8px 12px',
-                borderRadius: 2,
-                flexShrink: 0,
-              }}
-            >
-              {loading ? '…' : 'Download'}
-            </button>
+            <div style={{ fontFamily: F.mono, fontSize: 11, color: T.sub, whiteSpace: 'nowrap' }}>
+              {e.period}
+            </div>
           </div>
-        </div>
+        ))}
       </div>
+
+      <div style={{
+        marginTop: 28,
+        padding: '14px 16px',
+        border: `1px solid ${T.hair}`,
+        borderRadius: 3,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 10,
+      }}>
+        <div>
+          <div style={{ fontSize: 13, fontWeight: 500, color: T.ink, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <FileText size={13} /> {siteConfig.resume.displayName}
+          </div>
+          <div style={{ fontSize: 11, color: T.sub, marginTop: 2 }}>{siteConfig.resume.updatedLabel}</div>
+        </div>
+        <button
+          onClick={handleResume}
+          style={{
+            background: T.ink,
+            color: T.card,
+            border: 'none',
+            cursor: 'pointer',
+            fontFamily: F.mono,
+            fontSize: 11,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            padding: '8px 12px',
+            borderRadius: 2,
+            flexShrink: 0,
+          }}
+        >
+          {loading ? '…' : 'Download'}
+        </button>
+      </div>
+
+      <button
+        onClick={() => setShowCerts(true)}
+        style={{
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+          padding: 0,
+          fontFamily: F.mono,
+          fontSize: 11,
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          color: T.ink,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 4,
+          textDecoration: 'underline',
+          textUnderlineOffset: 3,
+          marginTop: 20,
+        }}
+      >
+        View my certifications <ExternalLink size={10} />
+      </button>
+      {showCerts && <CertificationsModal onClose={() => setShowCerts(false)} />}
     </>
   );
 }
@@ -311,7 +321,7 @@ function PaperAbout({ num, isMobile }: { num: string; isMobile: boolean }) {
 function PaperProjects({ num }: { num: string }) {
   return (
     <>
-      <SectionHead num={num} kicker={C.projects.kicker} title={C.projects.title} />
+      <SectionHead num={num} kicker={C.projects.kicker} />
       <div>
         {personalInfo.projects.map((p, i) => (
           <article key={p.name} style={{
@@ -387,10 +397,7 @@ function PaperHomelab({ num, isMobile }: { num: string; isMobile: boolean }) {
 
   return (
     <>
-      <SectionHead num={num} kicker={C.homelab.kicker} title={C.homelab.title} />
-      <p style={{ fontSize: 14, lineHeight: 1.6, color: T.sub, maxWidth: 540 }}>
-        {personalInfo.homelabIntro}
-      </p>
+      <SectionHead num={num} kicker={C.homelab.kicker} />
 
       {/* Host strip */}
       <div style={{
@@ -574,102 +581,10 @@ function CertificationsModal({ onClose }: { onClose: () => void }) {
   );
 }
 
-function PaperAIToolkit({ num, isMobile }: { num: string; isMobile: boolean }) {
-  const [showCerts, setShowCerts] = useState(false);
-  return (
-    <>
-      <SectionHead num={num} kicker={C.ai.kicker} title={C.ai.title} />
-      <p style={{ fontSize: 14, lineHeight: 1.65, color: T.sub, maxWidth: 540, margin: '0 0 8px' }}>
-        {aiToolkit.intro}
-      </p>
-      <button
-        onClick={() => setShowCerts(true)}
-        style={{
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          padding: 0,
-          fontFamily: F.mono,
-          fontSize: 11,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          color: T.ink,
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 4,
-          textDecoration: 'underline',
-          textUnderlineOffset: 3,
-          marginBottom: 8,
-        }}
-      >
-        View my certifications <ExternalLink size={10} />
-      </button>
-      {showCerts && <CertificationsModal onClose={() => setShowCerts(false)} />}
-
-      {/* Unified tools table */}
-      <div style={{ marginTop: 26 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 }}>
-          <PaperLabel>{C.ai.toolsLabel}</PaperLabel>
-          <PaperLabel>{C.ai.toolsHeader}</PaperLabel>
-        </div>
-        <div style={{ border: `1px solid ${T.hairStrong}`, borderRadius: 3 }}>
-          {aiToolkit.tools.map((t, i) => (
-            <div key={t.name} style={{
-              display: 'grid',
-              gridTemplateColumns: isMobile ? '1fr' : '140px 1fr 120px',
-              gap: 12,
-              padding: '11px 14px',
-              alignItems: 'center',
-              borderTop: i === 0 ? 'none' : `1px solid ${T.hair}`,
-              background: i % 2 ? T.bgWarm : 'transparent',
-            }}>
-              <div style={{ fontFamily: F.mono, fontSize: 12, fontWeight: 500, color: T.ink }}>{t.name}</div>
-              <div style={{ fontSize: 12.5, color: T.ink, lineHeight: 1.45 }}>{t.role}</div>
-              <div style={{
-                fontFamily: F.mono, fontSize: 9.5, letterSpacing: '0.08em',
-                textTransform: 'uppercase', color: T.sub,
-                textAlign: isMobile ? 'left' : 'right',
-              }}>{t.type}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Models table */}
-      <div style={{ marginTop: 26 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 }}>
-          <PaperLabel>{C.ai.modelsLabel}</PaperLabel>
-          <PaperLabel>{C.ai.modelsHeader}</PaperLabel>
-        </div>
-        <div style={{ border: `1px solid ${T.hairStrong}`, borderRadius: 3 }}>
-          {aiToolkit.models.map((m, i) => (
-            <div key={m.name} style={{
-              display: 'grid',
-              gridTemplateColumns: isMobile ? '1fr' : '1fr 1.3fr 160px',
-              gap: 12,
-              padding: '13px 16px',
-              alignItems: 'center',
-              borderTop: i === 0 ? 'none' : `1px solid ${T.hair}`,
-              background: i % 2 ? T.bgWarm : 'transparent',
-            }}>
-              <div>
-                <div style={{ fontFamily: F.mono, fontSize: 12, fontWeight: 500, color: T.ink }}>{m.name}</div>
-                <div style={{ fontFamily: F.mono, fontSize: 10, color: T.sub, marginTop: 2 }}>{m.vendor}</div>
-              </div>
-              <div style={{ fontSize: 12.5, color: T.ink }}>{m.use}</div>
-              <div style={{ fontFamily: F.mono, fontSize: 10.5, color: T.sub, textAlign: isMobile ? 'left' : 'right' }}>{m.via}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </>
-  );
-}
-
 function PaperWriting({ num }: { num: string }) {
   return (
     <>
-      <SectionHead num={num} kicker={C.reads.kicker} title={C.reads.title} />
+      <SectionHead num={num} kicker={C.reads.kicker} />
 
       {/* My Writing */}
       <PaperLabel style={{ marginBottom: 0 }}>{C.reads.writingLabel} · {myWriting.length}</PaperLabel>
@@ -801,7 +716,7 @@ function PaperContact({ num, isMobile }: { num: string; isMobile: boolean }) {
 
   return (
     <>
-      <SectionHead num={num} kicker={C.contact.kicker} title={C.contact.title} />
+      <SectionHead num={num} kicker={C.contact.kicker} />
       <div style={{
         display: 'grid',
         gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
@@ -969,10 +884,10 @@ function SectionContent({ route, isMobile }: { route: Route; isMobile: boolean }
         exit={{ opacity: 0, x: -16 }}
         transition={{ duration: 0.22 }}
       >
-        {route === 'about'    && <PaperAbout     num={num} isMobile={isMobile} />}
+        {route === 'about'    && <PaperAbout     num={num} />}
+        {route === 'work'     && <PaperWork      num={num} />}
         {route === 'projects' && <PaperProjects  num={num} />}
         {route === 'homelab'  && <PaperHomelab   num={num} isMobile={isMobile} />}
-        {route === 'ai'       && <PaperAIToolkit num={num} isMobile={isMobile} />}
         {route === 'reads'    && <PaperWriting   num={num} />}
         {route === 'contact'  && <PaperContact   num={num} isMobile={isMobile} />}
       </motion.div>
